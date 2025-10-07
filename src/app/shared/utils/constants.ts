@@ -1,1 +1,1 @@
-export const Apikey = 'qwe';
+export const Apikey = 'aws';

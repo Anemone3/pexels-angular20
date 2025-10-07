@@ -14,9 +14,9 @@ export class PhotosPexelsServiceImpl implements PhotosService {
 
   getCuratedPhotos(page: number): Observable<PhotosResponse> {
     return this.http.get<PhotosResponse>(`${this.api}/curated?page=${page}`, {
-      headers: {
-        Authorization: Apikey,
-      },
+      // headers: {
+      //   Authorization: Apikey,
+      // },
     });
   }
   getPhoto(id: number): Observable<PhotoPexel> {

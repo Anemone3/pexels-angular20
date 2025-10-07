@@ -1,13 +1,14 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { PhotosPexelsServiceImpl } from '@core/services/photos/photos-pexels-impl.services';
 import { PhotoPexel } from '@shared/models/photos-pexel';
-import { map, Observable } from 'rxjs';
+import { delay } from 'rxjs';
+import { ListPhotos } from './components/list-photos/list-photos';
 
 @Component({
   selector: 'app-photos',
   // imports: [AsyncPipe],
   templateUrl: './photos.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ListPhotos],
 })
 export class Photos {
   photosService = inject(PhotosPexelsServiceImpl);
@@ -27,8 +28,11 @@ export class Photos {
   photoSignal = signal<PhotoPexel[]>([]);
 
   constructor() {
-    this.photosService.getCuratedPhotos(1).subscribe((data) => {
-      this.photoSignal.set(data.photos);
-    });
+    this.photosService
+      .getCuratedPhotos(1)
+      // .pipe(delay(5000))
+      .subscribe((data) => {
+        this.photoSignal.set(data.photos);
+      });
   }
 }

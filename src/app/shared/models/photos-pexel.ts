@@ -1,12 +1,11 @@
-export interface SearchPhotosResponse extends PhotosResponse {
-  total_results: number;
-}
+export interface SearchPhotosResponse extends PhotosResponse {}
 
 export interface PhotosResponse {
   page: number;
   per_page: number;
   photos: PhotoPexel[];
   next_page: string;
+  total_results: number;
 }
 
 export interface PhotoPexel {

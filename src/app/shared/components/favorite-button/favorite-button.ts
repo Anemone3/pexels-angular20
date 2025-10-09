@@ -1,9 +1,9 @@
-import { Component, input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FavoriteToggleDirective } from '@shared/directives/favorite-toggle.directive';
 
 @Component({
   selector: 'favorite-button',
-  template: `<button [isFavorite]="isFavorite()">
+  template: `<button (click)="handleFavorite()" class="cursor-pointer" [isFavorite]="isFavorite">
     <svg
       xmlns="http://www.w3.org/2000/svg"
       version="1.0"
@@ -27,5 +27,13 @@ import { FavoriteToggleDirective } from '@shared/directives/favorite-toggle.dire
   imports: [FavoriteToggleDirective],
 })
 export class FavoriteButton {
-  isFavorite = input.required<boolean>({ alias: 'isActiveFavorite' });
+  @Input('isActiveFavorite') isFavorite!: boolean;
+  @Input() photoId!: number;
+  // @Output() onHandleFavorite = new EventEmitter<number>();
+
+  // public handleFavorite(): void {
+  //   this.onHandleFavorite.emit(this.photoId);
+  //   console.log(`favorite clicked with ${this.photoId}`);
+  // }
+  public handleFavorite(): void {}
 }

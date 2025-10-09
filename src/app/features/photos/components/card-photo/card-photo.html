@@ -1,15 +1,19 @@
-<article class="break-inside-avoid rounded-xl overflow-hidden bg-zinc-900 relative group">
-  <img
-    [src]="photo.src.large2x"
-    [alt]="photo.alt"
-    class="w-full transition-transform duration-500 group-hover:scale-105"
-  />
-  <div class="absolute top-3 right-5 z-30 opacity-0 group-hover:opacity-100 transition-opacity">
-    <favorite-button [isActiveFavorite]="true"></favorite-button>
-  </div>
-  <div
-    class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-end"
-  >
-    <p class="p-3 text-white font-medium">{{ photo.alt }}</p>
+@let photo = photoSignal();
+<article class="break-inside-avoid mb-4 rounded-xl overflow-hidden bg-zinc-900 relative group">
+  <div class="break-inside-avoid rounded-xl overflow-hidden bg-zinc-900 relative group">
+    <img
+      [src]="photo.src.large2x"
+      [alt]="photo.alt"
+      class="w-full transition-transform duration-500 group-hover:scale-105"
+    />
+    <div class="absolute top-3 right-5 z-30 opacity-0 group-hover:opacity-100 transition-opacity">
+      <!--     (onHandleFavorite)="handleFavorite($event)" -->
+      <favorite-button [isActiveFavorite]="photo.liked" [photoId]="photo.id"></favorite-button>
+    </div>
+    <div
+      class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-end"
+    >
+      <p class="p-3 text-white font-medium">{{ photo.alt }}</p>
+    </div>
   </div>
 </article>
